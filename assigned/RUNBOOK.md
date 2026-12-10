@@ -176,3 +176,29 @@ gdb -q -batch -x ../../gdb/challenge_vip.gdb ./challenge
 5. **没有 pwndbg/gef**：环境只有原版 gdb，因此全部观察用 `gdb -q -batch -x script.gdb` + `x/`、`printf` 完成，没有依赖任何插件。
 6. **pwntools 的 BytesWarning**：运行 exp 时加 `-W ignore::BytesWarning` 使日志干净，不影响功能。
 7. **目录名含中文/空格**：脚本内部全部用 `"$(cd "$(dirname ...)" && pwd)"` 自定位，不依赖调用时的当前目录。
+
+
+## 六、原版实例复现（CTF-Wiki 引用示例，旧版 glibc 2.23）
+
+为对应指导书链接页面的原始示例（how2heap 旧版 `large_bin_attack.c`，`stack_var1/stack_var2` 版本），
+在隔离目录中使用旧版 glibc 2.23（Ubuntu 16.04 的 `libc.so.6` + `ld-2.23.so`）复现；**不替换系统 libc**。
+
+```bash
+cd assigned/src/oldglibc
+# 已附带：原版源码、旧 libc 运行库、已链接产物 large_bin_attack_original
+./large_bin_attack_original          # 使用相对 .interp/RUNPATH 指向 libc223/
+# 或重新构建（需要 downloads/ 中的 deb；提交包不包含 4.5MB deb，按 get_oldglibc.ps1 重新下载）
+bash build_and_run.sh
+```
+
+实测关键结果（完整日志 `../assets/run_oldglibc_original.log`）：
+
+```text
+p1 chunk = 0x555560a9d000  p2 chunk = 0x555560a9d360  p3(victim) chunk = 0x555560a9d7a0
+&stack_var1 = 0x7ffddcce2928 (0)   &stack_var2 = 0x7ffddcce2920 (0)
+stack_var1 = 0x555560a9d7a0   stack_var2 = 0x555560a9d7a0   (= victim chunk)
+[+] original Large Bin Attack reproduced on glibc 2.23
+```
+
+说明：CTF-Wiki 页面写的是“用 glibc 2.25 的 loader”；2.25 并非 Ubuntu 默认版本（16.04=2.23、16.10/17.04=2.24、17.10=2.26），
+2.23–2.25 的 large bin 插入路径相同且均无 tcache，因此使用 2.23 复现原示例等价且可验证；正文 2.6 节与 notes 已说明该版本口径。

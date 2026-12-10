@@ -7,6 +7,7 @@
 ```
 assigned/            指定题：Large Bin Attack 复现与利用
   src/poc/           how2heap glibc 2.35 PoC + 2.30+ 检查触发程序 + unsorted bin 对照程序
+  src/oldglibc/      CTF-Wiki 原版示例（旧版 glibc 2.23/2.25）复现材料
   src/challenge/     自建 CTF 题 NoteVault（源码、Makefile、二进制、flag.txt）
   src/exp/           NoteVault 的 pwntools 端到端 exp
   src/run_*.sh       各复现脚本（run_all.sh 一键，失败时退出码非 0）
@@ -17,6 +18,7 @@ design/              自拟题：CloudNote（UAF + tcache poisoning + GOT 覆盖
   src/exp/           解题 exp、偏移标定脚本、run.sh
   src/solution.md    独立题解
   dev/               生成证据日志用的辅助脚本
+  player/            选手版题面（不含漏洞/解法/真实 flag），教师材料仍在 src/
   RUNBOOK.md         复现手册
 evidence/
   assigned/          指定题运行日志（PoC、gdb、缓解检查实测、CTF 题 exp）

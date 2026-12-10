@@ -81,3 +81,5 @@ src/exp/
 
 题面只有程序本身，`flag.txt` 内容为
 `flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}`。
+
+> 选手材料见 `player/`（题面与教师材料分离）：`../../player/README.md`；本目录源码、`src/solution.md`、`src/exp/` 与真实 flag 仍作为教师材料完整保留。

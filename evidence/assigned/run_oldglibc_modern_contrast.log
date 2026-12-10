@@ -1,0 +1,80 @@
+================================================================================
+对照实验日志：同一份原版 large_bin_attack.c 在现代 glibc 2.35 上直接编译/运行的效果
+（用于说明为什么原版复现必须隔离到旧版 glibc；由 src/oldglibc/modern_contrast.sh 产生）
+================================================================================
+=== [0] 现代 gcc 默认链接原版源码（要求 glibc 2.35 运行时）===
+$ gcc -O0 -g -fno-stack-protector -no-pie -Wno-unused-result large_bin_attack_original.c -o /tmp/lba_modern
+
+$ objdump -T /tmp/lba_modern | grep __libc_start_main
+0000000000000000      DF *UND*	0000000000000000 (GLIBC_2.34) __libc_start_main
+
+$ objdump -T large_bin_attack_original | grep __libc_start_main
+0000000000000000      DF *UND*	0000000000000000 (GLIBC_2.2.5) __libc_start_main
+
+=== [1] 对照 1：在现代 glibc 2.35 上直接运行原版示例（tcache 生效）===
+$ /tmp/lba_modern
+This file demonstrates large bin attack by writing a large unsigned long value into stack
+In practice, large bin attack is generally prepared for further attacks, such as rewriting the global variable global_max_fast in libc for further fastbin attack
+
+Let's first look at the targets we want to rewrite on stack:
+stack_var1 (0x7ffe785e3b58): 0
+stack_var2 (0x7ffe785e3b50): 0
+
+Now, we allocate the first large chunk on the heap at: 0x1007e290
+And allocate another fastbin chunk in order to avoid consolidating the next large chunk with the first large chunk during the free()
+
+Then, we allocate the second large chunk on the heap at: 0x1007e5f0
+And allocate another fastbin chunk in order to avoid consolidating the next large chunk with the second large chunk during the free()
+
+Finally, we allocate the third large chunk on the heap at: 0x1007ea30
+And allocate another fastbin chunk in order to avoid consolidating the top chunk with the third large chunk during the free()
+
+We free the first and second large chunks now and they will be inserted in the unsorted bin: [ 0x1007e5f0 <--> 0x1007e ]
+
+Now, we allocate a chunk with a size smaller than the freed first large chunk. This will move the freed second large chunk into the large bin freelist, use parts of the freed first large chunk for allocation, and reinsert the remaining of the freed first large chunk into the unsorted bin: [ 0x1007e330 ]
+
+Now, we free the third large chunk and it will be inserted in the unsorted bin: [ 0x1007ea30 <--> 0x1006e67e ]
+
+Now emulating a vulnerability that can overwrite the freed second large chunk's "size" as well as its "bk" and "bk_nextsize" pointers
+Basically, we decrease the size of the freed second large chunk to force malloc to insert the freed third large chunk at the head of the large bin freelist. To overwrite the stack variables, we set "bk" to 16 bytes before stack_var1 and "bk_nextsize" to 32 bytes before stack_var2
+
+Let's malloc again, so the freed third large chunk being inserted into the large bin freelist. During this time, targets should have already been rewritten:
+stack_var1 (0x7ffe785e3b58): (nil)
+stack_var2 (0x7ffe785e3b50): (nil)
+[退出码] 0
+
+=== [2] 对照 2：现代 glibc 2.35，但用 GLIBC_TUNABLES 关闭 tcache（迫使 chunk 走 bins 路径）===
+$ GLIBC_TUNABLES=glibc.malloc.tcache_count=0 /tmp/lba_modern
+This file demonstrates large bin attack by writing a large unsigned long value into stack
+In practice, large bin attack is generally prepared for further attacks, such as rewriting the global variable global_max_fast in libc for further fastbin attack
+
+Let's first look at the targets we want to rewrite on stack:
+stack_var1 (0x7fff27469d38): 0
+stack_var2 (0x7fff27469d30): 0
+
+Now, we allocate the first large chunk on the heap at: 0x1b7d4290
+And allocate another fastbin chunk in order to avoid consolidating the next large chunk with the first large chunk during the free()
+
+Then, we allocate the second large chunk on the heap at: 0x1b7d45f0
+And allocate another fastbin chunk in order to avoid consolidating the next large chunk with the second large chunk during the free()
+
+Finally, we allocate the third large chunk on the heap at: 0x1b7d4a30
+And allocate another fastbin chunk in order to avoid consolidating the top chunk with the third large chunk during the free()
+
+We free the first and second large chunks now and they will be inserted in the unsorted bin: [ 0x1b7d45f0 <--> 0x1b7d4290 ]
+
+Now, we allocate a chunk with a size smaller than the freed first large chunk. This will move the freed second large chunk into the large bin freelist, use parts of the freed first large chunk for allocation, and reinsert the remaining of the freed first large chunk into the unsorted bin: [ 0x1b7d4330 ]
+
+Now, we free the third large chunk and it will be inserted in the unsorted bin: [ 0x1b7d4a30 <--> 0x1b7d4330 ]
+
+Now emulating a vulnerability that can overwrite the freed second large chunk's "size" as well as its "bk" and "bk_nextsize" pointers
+Basically, we decrease the size of the freed second large chunk to force malloc to insert the freed third large chunk at the head of the large bin freelist. To overwrite the stack variables, we set "bk" to 16 bytes before stack_var1 and "bk_nextsize" to 32 bytes before stack_var2
+
+malloc(): largebin double linked list corrupted (nextsize)
+/mnt/f/软件系统与安全/_exp2_work/2b_assigned/src/oldglibc/modern_contrast.sh: line 26:   965 Aborted                 (core dumped) GLIBC_TUNABLES=glibc.malloc.tcache_count=0 "$BIN" 2>&1
+[退出码] 134
+
+=== [3] 对照 3：用旧 loader 加载现代 gcc 默认链接产物（应因 GLIBC_2.34 符号版本失败）===
+$ ./libc223/ld-2.23.so --library-path libc223 /tmp/lba_modern
+/tmp/lba_modern: libc223/libc.so.6: version `GLIBC_2.34' not found (required by /tmp/lba_modern)
+[退出码] 1
