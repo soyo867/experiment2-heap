@@ -1,0 +1,206 @@
+############################################################
+# FastPad stability test -- 6 consecutive runs, ASLR enabled
+# date: 2026-12-10 20:36:34 CST
+############################################################
+
+---------- run #1 ----------
+[x] Starting local process './fastpad'
+[+] Starting local process './fastpad': pid 1716
+[*] A (idx7) = 0x239655b0
+[*] B (idx8) = 0x23965620
+[*] gap B-A  = 0x70
+[*] /bin/sh chunk = 0x23965690
+[*] tcache[0x70] is now full (7/7)
+[*] fastbin[0x70] = A -> B -> A
+[*] tcache drained, tcache count = 0
+[*] A returned; A->next poisoned -> 0x4040a0 (protected)
+[*] malloc() returned &notes[0] = 0x4040a0
+[*] printf@GOT = 0x71d9146606f0
+[*] libc base   = 0x71d914600000
+[*] system      = 0x71d914650d70
+[x] Receiving all data
+[x] Receiving all data: 0B
+[x] Receiving all data: 52B
+[x] Receiving all data: 168B
+[+] Receiving all data: Done (168B)
+[*] Stopped process './fastpad' (pid 1716)
+flag{FastPad_fastbin_dup_tcache_stash_GOT_2b_extra}
+[+] note 2 deleted
+
+===== FastPad v1.0 =====
+ 1. create note
+ 2. edit note
+ 3. show note
+ 4. delete note
+ 5. exit
+> [+] flag captured
+RESULT: PASS  ->  flag{FastPad_fastbin_dup_tcache_stash_GOT_2b_extra}
+
+---------- run #2 ----------
+[x] Starting local process './fastpad'
+[+] Starting local process './fastpad': pid 1728
+[*] A (idx7) = 0x262965b0
+[*] B (idx8) = 0x26296620
+[*] gap B-A  = 0x70
+[*] /bin/sh chunk = 0x26296690
+[*] tcache[0x70] is now full (7/7)
+[*] fastbin[0x70] = A -> B -> A
+[*] tcache drained, tcache count = 0
+[*] A returned; A->next poisoned -> 0x4040a0 (protected)
+[*] malloc() returned &notes[0] = 0x4040a0
+[*] printf@GOT = 0x71e2fec606f0
+[*] libc base   = 0x71e2fec00000
+[*] system      = 0x71e2fec50d70
+[x] Receiving all data
+[x] Receiving all data: 0B
+[x] Receiving all data: 52B
+[x] Receiving all data: 168B
+[+] Receiving all data: Done (168B)
+[*] Stopped process './fastpad' (pid 1728)
+flag{FastPad_fastbin_dup_tcache_stash_GOT_2b_extra}
+[+] note 2 deleted
+
+===== FastPad v1.0 =====
+ 1. create note
+ 2. edit note
+ 3. show note
+ 4. delete note
+ 5. exit
+> [+] flag captured
+RESULT: PASS  ->  flag{FastPad_fastbin_dup_tcache_stash_GOT_2b_extra}
+
+---------- run #3 ----------
+[x] Starting local process './fastpad'
+[+] Starting local process './fastpad': pid 1740
+[*] A (idx7) = 0x812e5b0
+[*] B (idx8) = 0x812e620
+[*] gap B-A  = 0x70
+[*] /bin/sh chunk = 0x812e690
+[*] tcache[0x70] is now full (7/7)
+[*] fastbin[0x70] = A -> B -> A
+[*] tcache drained, tcache count = 0
+[*] A returned; A->next poisoned -> 0x4040a0 (protected)
+[*] malloc() returned &notes[0] = 0x4040a0
+[*] printf@GOT = 0x7295346606f0
+[*] libc base   = 0x729534600000
+[*] system      = 0x729534650d70
+[x] Receiving all data
+[x] Receiving all data: 0B
+[x] Receiving all data: 52B
+[x] Receiving all data: 168B
+[+] Receiving all data: Done (168B)
+[*] Stopped process './fastpad' (pid 1740)
+flag{FastPad_fastbin_dup_tcache_stash_GOT_2b_extra}
+[+] note 2 deleted
+
+===== FastPad v1.0 =====
+ 1. create note
+ 2. edit note
+ 3. show note
+ 4. delete note
+ 5. exit
+> [+] flag captured
+RESULT: PASS  ->  flag{FastPad_fastbin_dup_tcache_stash_GOT_2b_extra}
+
+---------- run #4 ----------
+[x] Starting local process './fastpad'
+[+] Starting local process './fastpad': pid 1752
+[*] A (idx7) = 0x688a5b0
+[*] B (idx8) = 0x688a620
+[*] gap B-A  = 0x70
+[*] /bin/sh chunk = 0x688a690
+[*] tcache[0x70] is now full (7/7)
+[*] fastbin[0x70] = A -> B -> A
+[*] tcache drained, tcache count = 0
+[*] A returned; A->next poisoned -> 0x4040a0 (protected)
+[*] malloc() returned &notes[0] = 0x4040a0
+[*] printf@GOT = 0x7b7bde6606f0
+[*] libc base   = 0x7b7bde600000
+[*] system      = 0x7b7bde650d70
+[x] Receiving all data
+[x] Receiving all data: 0B
+[x] Receiving all data: 52B
+[x] Receiving all data: 168B
+[+] Receiving all data: Done (168B)
+[*] Stopped process './fastpad' (pid 1752)
+flag{FastPad_fastbin_dup_tcache_stash_GOT_2b_extra}
+[+] note 2 deleted
+
+===== FastPad v1.0 =====
+ 1. create note
+ 2. edit note
+ 3. show note
+ 4. delete note
+ 5. exit
+> [+] flag captured
+RESULT: PASS  ->  flag{FastPad_fastbin_dup_tcache_stash_GOT_2b_extra}
+
+---------- run #5 ----------
+[x] Starting local process './fastpad'
+[+] Starting local process './fastpad': pid 1764
+[*] A (idx7) = 0x1a41f5b0
+[*] B (idx8) = 0x1a41f620
+[*] gap B-A  = 0x70
+[*] /bin/sh chunk = 0x1a41f690
+[*] tcache[0x70] is now full (7/7)
+[*] fastbin[0x70] = A -> B -> A
+[*] tcache drained, tcache count = 0
+[*] A returned; A->next poisoned -> 0x4040a0 (protected)
+[*] malloc() returned &notes[0] = 0x4040a0
+[*] printf@GOT = 0x71590b0606f0
+[*] libc base   = 0x71590b000000
+[*] system      = 0x71590b050d70
+[x] Receiving all data
+[x] Receiving all data: 0B
+[x] Receiving all data: 52B
+[x] Receiving all data: 168B
+[+] Receiving all data: Done (168B)
+[*] Stopped process './fastpad' (pid 1764)
+flag{FastPad_fastbin_dup_tcache_stash_GOT_2b_extra}
+[+] note 2 deleted
+
+===== FastPad v1.0 =====
+ 1. create note
+ 2. edit note
+ 3. show note
+ 4. delete note
+ 5. exit
+> [+] flag captured
+RESULT: PASS  ->  flag{FastPad_fastbin_dup_tcache_stash_GOT_2b_extra}
+
+---------- run #6 ----------
+[x] Starting local process './fastpad'
+[+] Starting local process './fastpad': pid 1776
+[*] A (idx7) = 0x3e3135b0
+[*] B (idx8) = 0x3e313620
+[*] gap B-A  = 0x70
+[*] /bin/sh chunk = 0x3e313690
+[*] tcache[0x70] is now full (7/7)
+[*] fastbin[0x70] = A -> B -> A
+[*] tcache drained, tcache count = 0
+[*] A returned; A->next poisoned -> 0x4040a0 (protected)
+[*] malloc() returned &notes[0] = 0x4040a0
+[*] printf@GOT = 0x7b73b5e606f0
+[*] libc base   = 0x7b73b5e00000
+[*] system      = 0x7b73b5e50d70
+[x] Receiving all data
+[x] Receiving all data: 0B
+[x] Receiving all data: 52B
+[x] Receiving all data: 168B
+[+] Receiving all data: Done (168B)
+[*] Stopped process './fastpad' (pid 1776)
+flag{FastPad_fastbin_dup_tcache_stash_GOT_2b_extra}
+[+] note 2 deleted
+
+===== FastPad v1.0 =====
+ 1. create note
+ 2. edit note
+ 3. show note
+ 4. delete note
+ 5. exit
+> [+] flag captured
+RESULT: PASS  ->  flag{FastPad_fastbin_dup_tcache_stash_GOT_2b_extra}
+
+============================================
+SUMMARY: 6/6 runs captured the flag
+============================================

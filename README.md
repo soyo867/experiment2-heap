@@ -20,9 +20,14 @@ design/              自拟题：CloudNote（UAF + tcache poisoning + GOT 覆盖
   dev/               生成证据日志用的辅助脚本
   player/            选手版题面（不含漏洞/解法/真实 flag），教师材料仍在 src/
   RUNBOOK.md         复现手册
+extra_challenge/     第二道自拟题：FastPad（fastbin dup + tcache stashing + GOT 覆盖）
+  src/challenge/     fastpad.c、Makefile、二进制、flag.txt、参考 libc.so.6
+  src/exp/           解题 exp 与运行脚本
+  RUNBOOK.md         复现手册
 evidence/
   assigned/          指定题运行日志（PoC、gdb、缓解检查实测、CTF 题 exp）
   design/            自拟题运行日志（环境、编译、gdb、tcache、exp、20 次稳定性）
+  extra/             第二道自拟题 FastPad 运行日志（checksec、单次运行、6/6 稳定性）
 SECURITY.md         故意漏洞与运行隔离说明
 SHA256SUMS          题目二进制完整性清单
 verify_binaries.sh  按 SHA256SUMS 校验
