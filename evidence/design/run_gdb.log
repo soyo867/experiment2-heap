@@ -1,0 +1,137 @@
+$ python3 make_gdb_input.py
+input written: 1384 bytes
+
+$ gdb -q -batch -x notes.gdb ../src/challenge/cloudnote
+Breakpoint 1 at 0x4015ee: file note.c, line 127.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+=========================================
+            CloudNote  v1.0              
+    keep your inspiration in (heap) mem  
+=========================================
+
+  1. New note
+  2. Edit note
+  3. Show note
+  4. Delete note
+  5. About
+  0. Exit
+> slot> size> data> note created
+
+  1. New note
+  2. Edit note
+  3. Show note
+  4. Delete note
+  5. About
+  0. Exit
+> slot> size> data> note created
+
+  1. New note
+  2. Edit note
+  3. Show note
+  4. Delete note
+  5. About
+  0. Exit
+> slot> size> data> note created
+
+  1. New note
+  2. Edit note
+  3. Show note
+  4. Delete note
+  5. About
+  0. Exit
+> slot> size> data> note created
+
+  1. New note
+  2. Edit note
+  3. Show note
+  4. Delete note
+  5. About
+  0. Exit
+> slot> note removed
+
+  1. New note
+  2. Edit note
+  3. Show note
+  4. Delete note
+  5. About
+  0. Exit
+> slot> note removed
+
+  1. New note
+  2. Edit note
+  3. Show note
+  4. Delete note
+  5. About
+  0. Exit
+> slot> note removed
+
+  1. New note
+  2. Edit note
+  3. Show note
+  4. Delete note
+  5. About
+  0. Exit
+> 
+Breakpoint 1, show_note () at note.c:127
+127	    printf("slot> ");
+
+===== notes[] table (freed chunks keep their pointer) =====
+$1 = {size = 1264, data = 0x4052a0 "\340\254\341\367\377\177"}
+$2 = {size = 24, data = 0x4057a0 'B' <repeats 24 times>, "!"}
+$3 = {size = 24, data = 0x4057c0 "\005\004"}
+$4 = {size = 24, data = 0x4057e0 "\305S@"}
+
+===== chunk A data - 0x10 (freed into unsorted bin) =====
+0x405290:	0x0000000000000000	0x0000000000000501
+0x4052a0:	0x00007ffff7e1ace0	0x00007ffff7e1ace0
+
+===== chunk C data - 0x10 (tail of tcache[0x20]) =====
+0x4057b0:	0x4242424242424242	0x0000000000000021
+0x4057c0:	0x0000000000000405	0x47e52ae5f9cbeb8f
+
+===== chunk D data - 0x10 (head of tcache[0x20]) =====
+0x4057d0:	0x4343434343434343	0x0000000000000021
+0x4057e0:	0x00000000004053c5	0x47e52ae5f9cbeb8f
+
+===== tcache_perthread_struct: counts[0] (0x20 bin) at heap+0x10, entries[0] at heap+0x90 =====
+heap base = 0x405000
+0x405010:	2	0
+0x405090:	0x00000000004057e0	0x0000000000000000
+
+===== safe-linking decode of C->fd: (C->fd ^ (C>>12)) should be NULL =====
+$5 = 0x0
+
+===== safe-linking decode of D->fd: (D->fd ^ (D>>12)) should be C = 0x4057c0 =====
+$6 = 0x4057c0
+
+===== unsorted bin fd (main_arena + 0x60) =====
+$7 = 0x7ffff7e1ace0
+process 6025
+Mapped address spaces:
+
+          Start Addr           End Addr       Size     Offset  Perms  objfile
+            0x400000           0x401000     0x1000        0x0  r--p   /mnt/f/软件系统与安全/_exp2_work/2b_design/src/challenge/cloudnote
+            0x401000           0x402000     0x1000     0x1000  r-xp   /mnt/f/软件系统与安全/_exp2_work/2b_design/src/challenge/cloudnote
+            0x402000           0x403000     0x1000     0x2000  r--p   /mnt/f/软件系统与安全/_exp2_work/2b_design/src/challenge/cloudnote
+            0x403000           0x404000     0x1000     0x2000  r--p   /mnt/f/软件系统与安全/_exp2_work/2b_design/src/challenge/cloudnote
+            0x404000           0x405000     0x1000     0x3000  rw-p   /mnt/f/软件系统与安全/_exp2_work/2b_design/src/challenge/cloudnote
+            0x405000           0x426000    0x21000        0x0  rw-p   [heap]
+      0x7ffff7c00000     0x7ffff7c28000    0x28000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libc.so.6
+      0x7ffff7c28000     0x7ffff7dbd000   0x195000    0x28000  r-xp   /usr/lib/x86_64-linux-gnu/libc.so.6
+      0x7ffff7dbd000     0x7ffff7e15000    0x58000   0x1bd000  r--p   /usr/lib/x86_64-linux-gnu/libc.so.6
+      0x7ffff7e15000     0x7ffff7e16000     0x1000   0x215000  ---p   /usr/lib/x86_64-linux-gnu/libc.so.6
+      0x7ffff7e16000     0x7ffff7e1a000     0x4000   0x215000  r--p   /usr/lib/x86_64-linux-gnu/libc.so.6
+      0x7ffff7e1a000     0x7ffff7e1c000     0x2000   0x219000  rw-p   /usr/lib/x86_64-linux-gnu/libc.so.6
+      0x7ffff7e1c000     0x7ffff7e29000     0xd000        0x0  rw-p   
+      0x7ffff7fac000     0x7ffff7faf000     0x3000        0x0  rw-p   
+      0x7ffff7fb9000     0x7ffff7fbb000     0x2000        0x0  rw-p   
+      0x7ffff7fbb000     0x7ffff7fbf000     0x4000        0x0  r--p   [vvar]
+      0x7ffff7fbf000     0x7ffff7fc1000     0x2000        0x0  r--p   [vvar_vclock]
+      0x7ffff7fc1000     0x7ffff7fc3000     0x2000        0x0  r-xp   [vdso]
+      0x7ffff7fc3000     0x7ffff7fc5000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+      0x7ffff7fc5000     0x7ffff7fef000    0x2a000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+      0x7ffff7fef000     0x7ffff7ffa000     0xb000    0x2c000  r--p   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+      0x7ffff7ffb000     0x7ffff7ffd000     0x2000    0x37000  r--p   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+      0x7ffff7ffd000     0x7ffff7fff000     0x2000    0x39000  rw-p   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+      0x7ffffffde000     0x7ffffffff000    0x21000        0x0  rw-p   [stack]

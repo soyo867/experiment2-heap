@@ -1,0 +1,43 @@
+$ cd _exp2_work/2b_design/src/challenge
+$ make clean && make
+rm -f cloudnote
+cc -O0 -g -no-pie -fno-stack-protector -z noexecstack -Wall -o cloudnote note.c
+
+$ file cloudnote
+cloudnote: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=8d891b74ed0ecc86b9bcd29e424392aaa946a78f, for GNU/Linux 3.2.0, with debug_info, not stripped
+
+$ python3 -c 'from pwn import *; e=ELF("./cloudnote",checksec=False); print(e.checksec())'
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x400000)
+SHSTK:      Enabled
+IBT:        Enabled
+Stripped:   No
+Debuginfo:  Yes
+
+$ readelf -r cloudnote | sed -n "/rela.plt/,$p"
+Relocation section '.rela.plt' at offset 0x680 contains 10 entries:
+  Offset          Info           Type           Sym. Value    Sym. Name + Addend
+000000404018  000100000007 R_X86_64_JUMP_SLO 0000000000000000 free@GLIBC_2.2.5 + 0
+000000404020  000200000007 R_X86_64_JUMP_SLO 0000000000000000 putchar@GLIBC_2.2.5 + 0
+000000404028  000400000007 R_X86_64_JUMP_SLO 0000000000000000 puts@GLIBC_2.2.5 + 0
+000000404030  000500000007 R_X86_64_JUMP_SLO 0000000000000000 write@GLIBC_2.2.5 + 0
+000000404038  000600000007 R_X86_64_JUMP_SLO 0000000000000000 printf@GLIBC_2.2.5 + 0
+000000404040  000700000007 R_X86_64_JUMP_SLO 0000000000000000 read@GLIBC_2.2.5 + 0
+000000404048  000900000007 R_X86_64_JUMP_SLO 0000000000000000 malloc@GLIBC_2.2.5 + 0
+000000404050  000a00000007 R_X86_64_JUMP_SLO 0000000000000000 setvbuf@GLIBC_2.2.5 + 0
+000000404058  000b00000007 R_X86_64_JUMP_SLO 0000000000000000 atol@GLIBC_2.2.5 + 0
+000000404060  000c00000007 R_X86_64_JUMP_SLO 0000000000000000 exit@GLIBC_2.2.5 + 0
+
+$ readelf -S cloudnote | grep -A1 -E "got.plt|.data|.bss"
+  [24] .got.plt          PROGBITS         0000000000404000  00003000
+       0000000000000068  0000000000000008  WA       0     0     8
+  [25] .data             PROGBITS         0000000000404068  00003068
+       0000000000000010  0000000000000000  WA       0     0     8
+  [26] .bss              NOBITS           0000000000404080  00003078
+       0000000000000120  0000000000000000  WA       0     0     32
+
+$ dpkg -l libc6 | tail -1 ; md5sum /lib/x86_64-linux-gnu/libc.so.6
+ii  libc6:i386     2.35-0ubuntu3.15 i386         GNU C Library: Shared libraries
+dc315a923a7f751910a9f3a8ecac61c6  /lib/x86_64-linux-gnu/libc.so.6

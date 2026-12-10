@@ -1,0 +1,32 @@
+################ 复现 B：自建 CTF 题 NoteVault（Large Bin Attack）################
+
+### 0. 环境
+$ bash -c ldd --version | head -1
+ldd (Ubuntu GLIBC 2.35-0ubuntu3.15) 2.35
+$ bash -c gcc --version | head -1
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+$ bash -c python3 -c "import pwn; print(\"pwntools\", pwn.__file__)"
+pwntools /usr/local/lib/python3.10/dist-packages/pwn/__init__.py
+
+### 1. 编译题目（-no-pie，便于定位全局变量 vip_score）
+$ make -C /mnt/f/软件系统与安全/_exp2_work/2b_assigned/src/challenge clean
+make: Entering directory '/mnt/f/软件系统与安全/_exp2_work/2b_assigned/src/challenge'
+rm -f challenge
+make: Leaving directory '/mnt/f/软件系统与安全/_exp2_work/2b_assigned/src/challenge'
+$ make -C /mnt/f/软件系统与安全/_exp2_work/2b_assigned/src/challenge
+make: Entering directory '/mnt/f/软件系统与安全/_exp2_work/2b_assigned/src/challenge'
+gcc -g -O0 -no-pie -fno-stack-protector -Wno-unused-result -Wall -o challenge challenge.c
+make: Leaving directory '/mnt/f/软件系统与安全/_exp2_work/2b_assigned/src/challenge'
+
+### 2. 侦察：二进制类型与目标变量地址
+$ file /mnt/f/软件系统与安全/_exp2_work/2b_assigned/src/challenge/challenge
+/mnt/f/软件系统与安全/_exp2_work/2b_assigned/src/challenge/challenge: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=21daf5e14596d41bea3cf14321c51aed302d1a1c, for GNU/Linux 3.2.0, with debug_info, not stripped
+$ bash -c nm '/mnt/f/软件系统与安全/_exp2_work/2b_assigned/src/challenge/challenge' | grep -E 'vip_score'
+00000000004040e0 B vip_score
+$ bash -c readelf -h '/mnt/f/软件系统与安全/_exp2_work/2b_assigned/src/challenge/challenge' | grep -E 'Type:|Entry'
+  Type:                              EXEC (Executable file)
+  Entry point address:               0x4011d0
+
+### 3. flag.txt 内容（供与 exp 输出交叉验证）
+$ bash -c cat '/mnt/f/软件系统与安全/_exp2_work/2b_assigned/src/challenge/flag.txt'
+flag{L4rge_B1n_4tt4ck_1n_gl1bc_2.35_NoteVault}

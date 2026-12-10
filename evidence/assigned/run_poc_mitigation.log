@@ -1,0 +1,72 @@
+################ 复现 A 附加：glibc 2.35 的两条 large bin 检查 ################
+
+### 0. 先确认本机 glibc 2.35 中确实存在这两条检查信息
+$ bash -c strings /lib/x86_64-linux-gnu/libc.so.6 | grep 'largebin double linked list corrupted'
+malloc(): largebin double linked list corrupted (nextsize)
+malloc(): largebin double linked list corrupted (bk)
+
+### 1. 编译
+$ make large_bin_attack_mitigation
+make: 'large_bin_attack_mitigation' is up to date.
+
+### 2. mode 1：篡改 bk_nextsize，进入常规分支 -> 触发 (nextsize) 检查
+$ ./large_bin_attack_mitigation 1
+=====================================================================
+ glibc 2.35 中 large bin 插入的两条完整性检查（mode 1）
+=====================================================================
+[*] 本程序故意让待插入的 chunk 比 bin 中最小 chunk 更大，
+    从而进入带检查的“常规分支”，进程将因 malloc_printerr 而 abort。
+
+[1] p1 = malloc(0x418)  -> chunk 0x420
+[1] guard1 = malloc(0x18)
+[2] p2 = malloc(0x428)  -> chunk 0x430（比 p1 大）
+[2] guard2 = malloc(0x18)
+
+[3] free(p1)
+[4] g3 = malloc(0x438)   /* 把 p1 整理进 large bin(64) */
+    g3 = 0x5ca71a6c7b30
+    p1   chunk=0x5ca71a6c7290 size=0x421 fd=0x7d9a5e01b0d0 bk=0x7d9a5e01b0d0 fd_nextsize=0x5ca71a6c7290 bk_nextsize=0x5ca71a6c7290
+
+[5] free(p2)             /* p2 进入 unsorted bin */
+
+[6] 篡改 p1->bk_nextsize = &target - 0x20 = 0x5ca6e0e7b030
+    （此时 target = 0，所以检查读到 fwd->bk_nextsize->fd_nextsize = 0 != fwd）
+    p1   chunk=0x5ca71a6c7290 size=0x421 fd=0x7d9a5e01b0d0 bk=0x7d9a5e01b0d0 fd_nextsize=0x5ca71a6c7290 bk_nextsize=0x5ca6e0e7b030
+
+[7] g4 = malloc(0x438)：这一次 p2(0x430) 比 bin 中的 p1(0x420) 大，
+    进入“常规分支”，触发 2.30+ 新增的检查，预期进程 abort：
+
+malloc(): largebin double linked list corrupted (nextsize)
+src/run_mitigation.sh: line 12:  4034 Aborted                 (core dumped) "$@"
+[exit code: 134]
+
+### 3. mode 2：篡改 bk，通过 nextsize 检查后 -> 触发 (bk) 检查
+$ ./large_bin_attack_mitigation 2
+=====================================================================
+ glibc 2.35 中 large bin 插入的两条完整性检查（mode 2）
+=====================================================================
+[*] 本程序故意让待插入的 chunk 比 bin 中最小 chunk 更大，
+    从而进入带检查的“常规分支”，进程将因 malloc_printerr 而 abort。
+
+[1] p1 = malloc(0x418)  -> chunk 0x420
+[1] guard1 = malloc(0x18)
+[2] p2 = malloc(0x428)  -> chunk 0x430（比 p1 大）
+[2] guard2 = malloc(0x18)
+
+[3] free(p1)
+[4] g3 = malloc(0x438)   /* 把 p1 整理进 large bin(64) */
+    g3 = 0x6289a86cdb30
+    p1   chunk=0x6289a86cd290 size=0x421 fd=0x738ac8e1b0d0 bk=0x738ac8e1b0d0 fd_nextsize=0x6289a86cd290 bk_nextsize=0x6289a86cd290
+
+[5] free(p2)             /* p2 进入 unsorted bin */
+
+[6] 篡改 p1->bk = &target - 0x10 = 0x62897c149040
+    （bk_nextsize 保持合法，先通过 nextsize 检查；随后 bck->fd 读到 target = 0 != fwd）
+    p1   chunk=0x6289a86cd290 size=0x421 fd=0x738ac8e1b0d0 bk=0x62897c149040 fd_nextsize=0x6289a86cd290 bk_nextsize=0x6289a86cd290
+
+[7] g4 = malloc(0x438)：这一次 p2(0x430) 比 bin 中的 p1(0x420) 大，
+    进入“常规分支”，触发 2.30+ 新增的检查，预期进程 abort：
+
+malloc(): largebin double linked list corrupted (bk)
+src/run_mitigation.sh: line 12:  4035 Aborted                 (core dumped) "$@"
+[exit code: 134]

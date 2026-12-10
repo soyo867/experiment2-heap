@@ -1,0 +1,61 @@
+################ 题目功能演示（正常流程，未利用漏洞）################
+
+### 送入的按键序列（add 0 -> add 1 -> show 0 -> vip center -> exit）：
+1 0 32 12 'hello world!' | 1 1 1064 4 'AAAA' | 4 0 | 5 | 6
+
+### 运行
+$ printf '...' | ./challenge
+
+=================================================================
+ NoteVault v1.0 - a small heap note manager
+ Reach VIP score >= 0x10000 to unlock the hidden flag.
+=================================================================
+
+========= NoteVault v1.0 =========
+[1] add note
+[2] edit note
+[3] delete note
+[4] show note
+[5] vip center
+[6] exit
+> index: size: content len: content: [+] note added
+
+========= NoteVault v1.0 =========
+[1] add note
+[2] edit note
+[3] delete note
+[4] show note
+[5] vip center
+[6] exit
+> index: size: content len: content: [+] note added
+
+========= NoteVault v1.0 =========
+[1] add note
+[2] edit note
+[3] delete note
+[4] show note
+[5] vip center
+[6] exit
+> index: note[0] size=32
+0000: 68 65 6c 6c 6f 20 77 6f 72 6c 64 21 00 00 00 00 
+0010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+
+========= NoteVault v1.0 =========
+[1] add note
+[2] edit note
+[3] delete note
+[4] show note
+[5] vip center
+[6] exit
+> [*] vip_score = 0 (0x0)
+[*] threshold = 65536 (0x10000)
+
+========= NoteVault v1.0 =========
+[1] add note
+[2] edit note
+[3] delete note
+[4] show note
+[5] vip center
+[6] exit
+> bye
+[exit code: 0]

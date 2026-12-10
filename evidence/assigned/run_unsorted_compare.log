@@ -1,0 +1,28 @@
+################ 对照实验：glibc 2.35 的 unsorted bin attack 已被拦截 ################
+
+$ bash -c ldd --version | head -1
+ldd (Ubuntu GLIBC 2.35-0ubuntu3.15) 2.35
+
+### 编译
+$ make unsorted_bin_attack_blocked
+make: 'unsorted_bin_attack_blocked' is up to date.
+
+### 运行
+$ ./unsorted_bin_attack_blocked
+=====================================================================
+ 对照实验：glibc 2.35 下 unsorted bin attack 是否仍可用
+=====================================================================
+[target] &target = 0x5a2930056050, target = 0
+
+[1] p1 = malloc(0x418)   /* chunk 0x420 > tcache 上限，free 后进 unsorted bin */
+[1] guard = malloc(0x18)
+[2] free(p1)
+[*] free 后 p1->fd = 0x753c1b21ace0, p1->bk = 0x753c1b21ace0（指向 unsorted bin 头，libc）
+
+[3] 篡改 p1->bk = &target - 0x10 = 0x5a2930056040
+[4] malloc(0x438) 触发 unsorted bin 整理：预期在摘除 p1 时被
+    "malloc(): unsorted double linked list corrupted" 检查拦下并 abort
+
+malloc(): unsorted double linked list corrupted
+/mnt/f/软件系统与安全/_exp2_work/2b_assigned/src/run_unsorted_compare.sh: line 11:  3358 Aborted                 (core dumped) "$@"
+[exit code: 134]

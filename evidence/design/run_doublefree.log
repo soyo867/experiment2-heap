@@ -1,0 +1,5 @@
+$ bash double_free_demo.sh   # glibc tcache double-free detection
+$ /tmp/double_free_demo; echo exit=$?
+free(): double free detected in tcache 2
+double_free_demo.sh: line 22:  5978 Aborted                 (core dumped) /tmp/double_free_demo
+exit=134

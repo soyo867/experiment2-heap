@@ -1,0 +1,36 @@
+$ objdump -d --start-address=0xa51c0 --stop-address=0xa51fd /lib/x86_64-linux-gnu/libc.so.6
+
+/lib/x86_64-linux-gnu/libc.so.6:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000a51c0 <__libc_malloc+0x160>:
+   a51c0:	42 0f b7 0c 62       	movzwl (%rdx,%r12,2),%ecx
+   a51c5:	66 85 c9             	test   %cx,%cx
+   a51c8:	0f 84 e9 fe ff ff    	je     a50b7 <__libc_malloc+0x57>
+   a51ce:	49 8d 7c 24 10       	lea    0x10(%r12),%rdi
+   a51d3:	48 8b 04 fa          	mov    (%rdx,%rdi,8),%rax
+   a51d7:	a8 0f                	test   $0xf,%al
+   a51d9:	0f 85 b1 01 00 00    	jne    a5390 <__libc_malloc+0x330>
+   a51df:	48 89 c6             	mov    %rax,%rsi
+   a51e2:	83 e9 01             	sub    $0x1,%ecx
+   a51e5:	48 c1 ee 0c          	shr    $0xc,%rsi
+   a51e9:	48 33 30             	xor    (%rax),%rsi
+   a51ec:	48 89 34 fa          	mov    %rsi,(%rdx,%rdi,8)
+   a51f0:	66 42 89 0c 62       	mov    %cx,(%rdx,%r12,2)
+   a51f5:	48 c7 40 08 00 00 00 	movq   $0x0,0x8(%rax)
+   a51fc:	00 
+
+$ objdump -d /lib/x86_64-linux-gnu/libc.so.6 | grep "21ac80 <main_arena>" | head -3
+   a0dac:	48 8d 05 cd 9e 17 00 	lea    0x179ecd(%rip),%rax        # 21ac80 <main_arena>
+   a11b0:	48 8d 05 c9 9a 17 00 	lea    0x179ac9(%rip),%rax        # 21ac80 <main_arena>
+   a1402:	48 8d 3d 77 98 17 00 	lea    0x179877(%rip),%rdi        # 21ac80 <main_arena>
+
+# interpretation:
+#   a51d3  rax = tcache->entries[tc_idx]
+#   a51d7  test $0xf,%al  -> fake chunk must be 16-byte aligned
+#   a51e5  shr $0xc,%rsi ; a51e9 xor (%rax),%rsi  -> safe-linking decode
+#   a51f5  movq $0x0,0x8(%rax) -> tcache key cleared on pop
+#   21ac80 <main_arena> -> main_arena lives at libc_base + 0x21ac80,
+#                         so the unsorted-bin fd (main_arena+0x60) is at libc_base + 0x21ace0

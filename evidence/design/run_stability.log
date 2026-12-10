@@ -1,0 +1,24 @@
+$ cd _exp2_work/2b_design/src/exp
+$ for i in $(seq 1 20); do python3 exp.py; done   # extract flag, count successes
+run 1: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 2: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 3: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 4: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 5: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 6: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 7: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 8: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 9: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 10: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 11: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 12: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 13: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 14: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 15: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 16: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 17: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 18: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 19: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+run 20: PASS  flag{h34p_n0t3_n3v3r_f0rg3t_t0_null_th3_p01nt3r}
+
+RESULT: 20/20 runs captured the flag

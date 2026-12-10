@@ -1,0 +1,8 @@
+$ python3 test_unaligned.py   # negative test: aim at free@got directly
+[x] Starting local process '/mnt/f/软件系统与安全/_exp2_work/2b_design/src/challenge/cloudnote'
+[+] Starting local process '/mnt/f/软件系统与安全/_exp2_work/2b_design/src/challenge/cloudnote': pid 6034
+[*] heap base = 0x2348e000, D = 0x2348e7e0
+[*] poisoning towards free@got = 0x404018 (only 8-byte aligned)
+data> malloc(): unaligned tcache chunk detected
+[+] heap/glibc aborted as expected -> fake chunk must be 16-byte aligned
+[*] Process '/mnt/f/软件系统与安全/_exp2_work/2b_design/src/challenge/cloudnote' stopped with exit code -6 (SIGABRT) (pid 6034)
