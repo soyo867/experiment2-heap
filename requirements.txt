@@ -1,1 +1,2 @@
-pwntools>=4.10
+# 实测环境：Python 3.10 + pwntools 4.15.1（WSL Ubuntu 22.04 / glibc 2.35）
+pwntools==4.15.1

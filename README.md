@@ -1,6 +1,6 @@
-# 陶四能_202618015059011_ex2B_src
+# 实验 2B 源码：堆内存溢出的利用
 
-软件与系统安全 实验 2B：堆内存溢出的利用（源码、题目与证据）。
+《软件与系统安全》实验 2B 的可复现源码、题目与运行证据。
 
 ## 目录结构
 
@@ -9,8 +9,8 @@ assigned/            指定题：Large Bin Attack 复现与利用
   src/poc/           how2heap glibc 2.35 PoC + 2.30+ 检查触发程序 + unsorted bin 对照程序
   src/challenge/     自建 CTF 题 NoteVault（源码、Makefile、二进制、flag.txt）
   src/exp/           NoteVault 的 pwntools 端到端 exp
-  src/run_*.sh       各复现脚本（run_all.sh 一键）
-  gdb/               gdb 批处理脚本（观察 large bin 链表 / vip_score 改写）
+  src/run_*.sh       各复现脚本（run_all.sh 一键，失败时退出码非 0）
+  gdb/               gdb 批处理脚本
   RUNBOOK.md         复现手册
 design/              自拟题：CloudNote（UAF + tcache poisoning + GOT 覆盖）
   src/challenge/     题目源码、Makefile、二进制、flag.txt、README
@@ -21,9 +21,14 @@ design/              自拟题：CloudNote（UAF + tcache poisoning + GOT 覆盖
 evidence/
   assigned/          指定题运行日志（PoC、gdb、缓解检查实测、CTF 题 exp）
   design/            自拟题运行日志（环境、编译、gdb、tcache、exp、20 次稳定性）
-README.md
-requirements.txt
+SECURITY.md         故意漏洞与运行隔离说明
+SHA256SUMS          题目二进制完整性清单
+verify_binaries.sh  按 SHA256SUMS 校验
+requirements.txt    固定 pwntools 4.15.1
 ```
+
+说明：重新运行脚本会把日志写入 `assets/`（已被 `.gitignore` 忽略）；已提交的原始实验证据在 `evidence/`，
+两者分开存放，避免复跑覆盖历史证据。
 
 ## 环境
 
@@ -40,4 +45,14 @@ cd assigned/src && bash run_all.sh
 cd design/src/exp && bash run.sh
 ```
 
-详细步骤与实测输出见各目录的 RUNBOOK/README，报告中的运行结果均来自 evidence/ 下的原始日志。
+以上命令退出码为 0 表示通过；详细步骤与实测输出见各目录 RUNBOOK/README。
+
+## 代码仓库
+
+- 2B 源码仓库：https://github.com/soyo867/experiment2-heap
+
+## 安全与隐私
+
+- 本仓库包含**故意设置漏洞**的课程题目，仅用于授权的本地教学实验，详见 `SECURITY.md`。
+- 建议以普通用户、在隔离环境中运行；脚本本身不要求 root。
+- 题目二进制完整性见 `SHA256SUMS`。
